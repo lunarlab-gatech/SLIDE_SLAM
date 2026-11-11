@@ -453,7 +453,8 @@ bool PlaceRecognition::findInterLoopClosureWithClipper(
     const std::vector<Eigen::Vector7d> &query_objects,
     Eigen::Matrix4d &tfFromQueryToRef,
     const std::function<Eigen::VectorXd(int)> &u0_generator,
-    std::vector<std::pair<int, int>> &selected_pairs_out) {
+    std::vector<std::pair<int, int>> &selected_pairs_out,
+    bool parallelize) {
 
     // // save the input in a file for debugging
     // std::ofstream reference_objects_file;
@@ -536,7 +537,7 @@ bool PlaceRecognition::findInterLoopClosureWithClipper(
     // ROS_WARN_STREAM("[PlaceRecognition]: reference_objects_vector size is: " << reference_objects_vector.size() << " and query_objects_vector size is: " << query_objects_vector.size());
     std::cerr << "Calling CLIPPER for inter loop closure, if anything bad happens, look into that piece of code..." << std::endl;
     std::vector<std::pair<int, int>> selected_pairs;
-    found = semantic_clipper::run_semantic_clipper(reference_objects_vector, query_objects_vector, tfFromQueryToRef, sigma, epsilon, min_num_pairs, matching_threshold, u0_generator, selected_pairs);
+    found = semantic_clipper::run_semantic_clipper(reference_objects_vector, query_objects_vector, tfFromQueryToRef, sigma, epsilon, min_num_pairs, matching_threshold, u0_generator, selected_pairs, parallelize);
     // map the selected pairs from the filtered vectors back to input indices
     for (const auto &pair : selected_pairs) {
       selected_pairs_out.push_back({reference_objects_kept[pair.first], query_objects_kept[pair.second]});

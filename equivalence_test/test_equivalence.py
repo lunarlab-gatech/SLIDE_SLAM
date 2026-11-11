@@ -123,6 +123,26 @@ class TestSlideSLAMEquivalence(unittest.TestCase):
                 self.assertEqual(result['selected_pairs'], self_golden['selected_pairs'])
                 np.testing.assert_allclose(result['transform'], self_golden['transform'], rtol=0, atol=ATOL)
 
+    def test_slidegraph_parallelize_preserves_selection(self) -> None:
+        """Default, parallel, and serial CLIPPER return the same seeded result for every SlideGraph case."""
+        for name, reference, query, params, _ in cases('slidegraph'):
+            with self.subTest(case=name):
+                recognition = build_place_recognition(params)
+                results: list[dict] = []
+                for parallelize in (None, True, False):
+                    rng = np.random.RandomState(0)
+                    u0_generator = lambda n: rng.rand(n)
+                    if parallelize is None:
+                        result = recognition.slidegraph(reference, query, u0_generator)
+                    else:
+                        result = recognition.slidegraph(reference, query, u0_generator, parallelize=parallelize)
+                    results.append(result)
+
+                for result in results[1:]:
+                    self.assertEqual(result['accepted'], results[0]['accepted'])
+                    self.assertEqual(result['selected_pairs'], results[0]['selected_pairs'])
+                    np.testing.assert_allclose(result['transform'], results[0]['transform'], rtol=0, atol=ATOL)
+
 if __name__ == '__main__':
     if sys.argv[1:] == ['--write-self-goldens']:
         write_self_goldens()

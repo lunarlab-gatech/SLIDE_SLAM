@@ -71,16 +71,18 @@ PYBIND11_MODULE(slideslampy, m)
       "search region ran out (0 if the search doesn't run).")
     .def("slidegraph",
       [](PlaceRecognition& pr, const Objects& reference, const Objects& query,
-         const std::function<Eigen::VectorXd(int)>& u0_generator) {
+         const std::function<Eigen::VectorXd(int)>& u0_generator, bool parallelize) {
         Eigen::Matrix4d transform = Eigen::Matrix4d::Identity();
         std::vector<std::pair<int, int>> selected_pairs;
-        bool accepted = pr.findInterLoopClosureWithClipper(reference, query, transform, u0_generator, selected_pairs);
+        bool accepted = pr.findInterLoopClosureWithClipper(reference, query, transform, u0_generator, selected_pairs,
+                                                          parallelize);
         return py::dict("accepted"_a = accepted, "transform"_a = transform, "selected_pairs"_a = selected_pairs);
       },
-      "reference"_a, "query"_a, "u0_generator"_a,
+      "reference"_a, "query"_a, "u0_generator"_a, "parallelize"_a = true,
       "Run SlideGraph. u0_generator(n) must return CLIPPER's initial vector of length n. transform\n"
       "(query to reference) is only set when accepted; selected_pairs are (reference index, query index)\n"
-      "of CLIPPER's selection, duplicates included, set whenever CLIPPER runs.");
+      "of CLIPPER's selection, duplicates included, set whenever CLIPPER runs. parallelize controls\n"
+      "CLIPPER's pairwise scoring and defaults to true.");
 
   // Deterministic SlideGraph stages, exposed for the equivalence test (equivalence_test/)
   m.def("delaunay_triangles",

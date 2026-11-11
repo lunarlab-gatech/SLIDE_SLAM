@@ -104,7 +104,7 @@ namespace semantic_clipper{
         return tf;
     }
 
-    bool run_semantic_clipper(const std::vector<std::vector<double>>& reference_map, const std::vector<std::vector<double>>& query_map, Eigen::Matrix4d& tfFromQuery2Ref, double sigma, double epsilon, int min_num_pairs, double matching_threshold, const std::function<Eigen::VectorXd(int)>& u0_generator, std::vector<std::pair<int, int>>& selected_pairs) {
+    bool run_semantic_clipper(const std::vector<std::vector<double>>& reference_map, const std::vector<std::vector<double>>& query_map, Eigen::Matrix4d& tfFromQuery2Ref, double sigma, double epsilon, int min_num_pairs, double matching_threshold, const std::function<Eigen::VectorXd(int)>& u0_generator, std::vector<std::pair<int, int>>& selected_pairs, bool parallelize) {
         /*
         Data preparation
         */
@@ -189,6 +189,7 @@ namespace semantic_clipper{
 
         clipper::Params params;
         clipper::CLIPPER clipper(invariant, params);
+        clipper.setParallelize(parallelize);
 
         // an empty association set will be assumed to be all-to-all
         // std::cout << "Scoring pairwise consistency" << std::endl;
@@ -243,4 +244,3 @@ namespace semantic_clipper{
         return true;
     }
 }
-

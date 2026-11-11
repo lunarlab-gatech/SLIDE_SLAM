@@ -29,7 +29,7 @@ namespace semantic_clipper{
 
     void match_triangles(const std::vector<DelaunayTriangulation::Polygon>& triangles_model, const std::vector<DelaunayTriangulation::Polygon>& triangles_data, std::vector<double>& diffs, std::vector<std::vector<double>>& matched_points_model, std::vector<std::vector<double>>& matched_points_data, std::vector<int>& matched_indices_model, std::vector<int>& matched_indices_data, double threshold);
 
-    bool run_semantic_clipper(const std::vector<std::vector<double>>& reference_map, const std::vector<std::vector<double>>& query_map, Eigen::Matrix4d& tfFromQuery2Ref, double sigma, double epsilon, int min_num_pairs, double matching_threshold, const std::function<Eigen::VectorXd(int)>& u0_generator, std::vector<std::pair<int, int>>& selected_pairs);
+    bool run_semantic_clipper(const std::vector<std::vector<double>>& reference_map, const std::vector<std::vector<double>>& query_map, Eigen::Matrix4d& tfFromQuery2Ref, double sigma, double epsilon, int min_num_pairs, double matching_threshold, const std::function<Eigen::VectorXd(int)>& u0_generator, std::vector<std::pair<int, int>>& selected_pairs, bool parallelize);
 }
 
 #endif  // SEMANTIC_CLIPPER_H

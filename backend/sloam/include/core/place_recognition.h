@@ -134,6 +134,7 @@ class PlaceRecognition {
    * @param u0_generator: returns CLIPPER's initial vector, given its length
    * @param selected_pairs_out: (reference index, query index) of CLIPPER's
    * selection, duplicates included (set whenever CLIPPER runs)
+   * @param parallelize: whether CLIPPER scores associations in parallel
    * @return true
    * @return false
    */
@@ -142,7 +143,8 @@ class PlaceRecognition {
       const std::vector<Eigen::Vector7d> &query_objects,
       Eigen::Matrix4d &tfFromQueryToRef,
       const std::function<Eigen::VectorXd(int)> &u0_generator,
-      std::vector<std::pair<int, int>> &selected_pairs_out);
+      std::vector<std::pair<int, int>> &selected_pairs_out,
+      bool parallelize = true);
 
 #endif
 
